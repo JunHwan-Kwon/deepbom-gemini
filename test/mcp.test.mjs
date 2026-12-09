@@ -4,7 +4,7 @@ import { spawn, execFileSync } from "node:child_process";
 import { mkdtemp, readFile, copyFile, rm, writeFile, mkdir, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import AdmZip from "adm-zip";
 
@@ -21,7 +21,10 @@ async function exercise(extensionRoot) {
   const manifest = JSON.parse(await readFile(path.join(extensionRoot, "gemini-extension.json"), "utf8"));
   const config = manifest.mcpServers.deepbom;
   const expand = value => value.replaceAll("${extensionPath}", extensionRoot).replaceAll("${workspacePath}", workspace);
-  const child = spawn(process.execPath, config.args.map(expand), {
+  await copyFile(path.join(root, "test/fixtures/relu.tflite"), path.join(workspace, "relu.tflite"));
+  const clock = path.join(workspace, "future-clock.mjs");
+  await writeFile(clock, "Date.now = () => Date.parse('2100-01-01');\n");
+  const child = spawn(process.execPath, ["--import", pathToFileURL(clock).href, ...config.args.map(expand)], {
     cwd: expand(config.cwd), env: { ...process.env, DEEPBOM_MCP_ALLOWED_ROOTS: work },
     stdio: ["pipe", "pipe", "pipe"], windowsHide: true,
   });
@@ -56,10 +59,10 @@ async function exercise(extensionRoot) {
   const call = (name, args) => request("tools/call", { name, arguments: args });
   try {
     const init = await request("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "deepbom-gemini-test", version: "1.0.0" } });
-    assert.equal(init.serverInfo.version, "1.103.0");
+    assert.equal(init.serverInfo.version, "2.6.7");
     child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
     const tools = (await request("tools/list")).tools;
-    assert.deepEqual(tools.map(t => t.name), ["deepbom_capabilities", "deepbom_audit", "deepbom_diff", "deepbom_explain_rule"]);
+    assert.deepEqual(tools.map(t => t.name), ["deepbom_bom_input_template", "deepbom_export_bom", "deepbom_model_hierarchy", "deepbom_evidence_workflow", "deepbom_optimization_report", "deepbom_export_optimization_report", "deepbom_capabilities", "deepbom_audit", "deepbom_diff", "deepbom_explain_rule"]);
     const caps = JSON.parse((await call("deepbom_capabilities", {})).content[0].text);
     assert.equal(caps.privacy.analysis_location, "local_process");
     assert.equal(caps.privacy.model_bytes_network_transfer, false);
@@ -84,6 +87,10 @@ async function exercise(extensionRoot) {
     assert.equal(diff.schema, "deepbom.semantic_artifact_diff.v1");
     assert.equal(diff.baseline.sha256, sha);
     assert.equal(diff.candidate.sha256, sha);
+    const tflite = await call("deepbom_audit", { path: path.join(workspace, "relu.tflite"), output_format: "json-compact", section: "summary" });
+    assert.ok(!tflite.isError, JSON.stringify(tflite));
+    assert.equal(JSON.parse(tflite.content[0].text).sections.summary.artifact.sha256,
+      createHash("sha256").update(await readFile(path.join(workspace, "relu.tflite"))).digest("hex"));
     const badHash = await call("deepbom_audit", { path: fixture, expected_sha256: "0".repeat(64) });
     assert.equal(badHash.isError, true);
     const outsideFile = path.join(work, "outside.onnx");

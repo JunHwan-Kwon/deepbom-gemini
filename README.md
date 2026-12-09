@@ -2,7 +2,7 @@
 
 Inspect AI model deployment artifacts locally without executing model code. Report the full SHA-256, serialized structure, quantization evidence, artifact defects, cautions, and evidence gaps in your Gemini CLI conversation.
 
-Extension **1.0.0** includes **DEEPBOM 1.103.0**. The engine is bundled: installation needs no separate DEEPBOM setup or npm download at analysis time. This is an independently maintained community extension.
+Extension **1.0.0** includes **DEEPBOM 2.6.7**. The engine is bundled: installation needs no separate DEEPBOM setup or npm download at analysis time. This is an independently maintained community extension.
 
 ## Install
 

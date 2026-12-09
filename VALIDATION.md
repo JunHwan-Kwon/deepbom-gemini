@@ -1,14 +1,14 @@
 # Validation
 
-Extension: 1.0.0. Bundled analyzer: 1.103.0.
+Extension: 1.0.1. Bundled analyzer: 2.6.7.
 
-The automated suite starts the real bundled engine through the extension manifest over MCP. It checks artifact hashes, complete finding categories, operation-table evidence, comparisons, a second format, rejection of mismatched hashes, and the workspace boundary including symlinks. Both repository and release ZIP contents are tested.
+The automated suite starts the real bundled engine through the extension manifest over MCP. It checks artifact hashes, complete finding categories, operation-table evidence, comparisons, a second format, rejection of mismatched hashes, and the workspace boundary including symlinks. Both repository and release ZIP contents are tested. The MCP child runs with its clock set to 2100 and analyzes a synthetic TFLite file as well as ONNX and SafeTensors.
 
 GitHub Actions runs the suite on Linux, Windows, and macOS, and checks Gemini CLI extension installation and MCP connection. Workflow results are available in this repository's Actions tab.
 
 Natural-language model responses and provider authentication are separate from extension loading and MCP protocol checks. They require a working Gemini account and are not implied by these tests. The extension does not supply a Google API key or change login settings.
 
-## Local check — 18 September 2026
+## Historical host check — extension 1.0.0, 18 September 2026
 
 On Linux x64 with Node.js 24.12.0 and Gemini CLI 0.60.0:
 

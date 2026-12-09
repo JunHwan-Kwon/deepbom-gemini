@@ -1,18 +1,30 @@
 {
   "name": "deepbom",
-  "version": "1.103.0",
+  "version": "2.6.7",
   "mcpName": "io.github.JunHwan-Kwon/deepbom",
   "description": "Local multi-format deployment-artifact analysis for on-device AI models",
   "type": "module",
+  "main": "./sdk/index.mjs",
+  "types": "./sdk/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./sdk/index.d.mts",
+      "import": "./sdk/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
     "deepbom": "bin/deepbom.mjs"
   },
   "files": [
     "bin/",
     "pkg/",
+    "sdk/",
     "skills/deepbom/",
+    "skills/deepbom-aibom/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
     "node": ">=20"
