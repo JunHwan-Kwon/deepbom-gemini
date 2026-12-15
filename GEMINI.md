@@ -18,3 +18,7 @@ Include the full SHA-256, format, file size, and observed structure. Keep artifa
 Local model bytes remain in the analyzer process; selected tool results enter the Gemini conversation. An explicitly requested immutable remote source may be downloaded into a local cache. The extension adds no telemetry or hosted storage. Respect host permissions and do not change tool-approval settings. Do not claim an export was saved or attached unless a file was actually created. This extension supplies MCP tools and text reports; use the DEEPBOM web or desktop app for interactive diagrams.
 
 Respond in the user's language. Keep routine reports concise while retaining requested findings and material limitations.
+
+## Paired weight comparison
+
+Use `deepbom_lineage` with local `baseline` and `candidate` paths when the user asks whether stored weights agree with a reference. Select an explicit `lineage_method` and `lineage_policy` from the tool schema. Report arithmetic reproduction, numerical admissibility, and coverage separately. ACCEPT, HOLD, and REJECT apply to the selected policy; agreement does not establish historical ancestry or model accuracy. Preserve unresolved records and reference-side gaps. GGUF profiles may require a local importance matrix through `lineage_importance`.

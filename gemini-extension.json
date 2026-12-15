@@ -1,6 +1,6 @@
 {
   "name": "deepbom",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Inspect AI model artifacts locally: SHA-256, structure, quantization, defects, cautions, and evidence gaps.",
   "mcpServers": {
     "deepbom": {

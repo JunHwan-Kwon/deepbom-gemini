@@ -1,14 +1,15 @@
 {
   "schema": "deepbom.npm_release.v1",
-  "version": "2.6.7",
+  "version": "2.9.0",
   "source": {
-    "git_commit": "7b0d4e03222f2b970bbd2cf89231cd3b8f3eb5ac",
+    "git_commit": "08ea877af156900c86ced5ad4089c247c5c23f50",
     "git_state": "clean",
     "distribution": "public_channel"
   },
   "runtime": {
     "node": ">=20",
-    "tflite_wasm_sha256": "7b00c83c2f6cd060a51bc467a48f46defd93778dc0efb5a313726e354fdd3123",
+    "tflite_wasm_sha256": "e8e81d9be0a80c876721864b0ad0f8d65d375b36600e8dece4a46cc906287abb",
+    "gguf_lineage_wasm_sha256": "a7ebc2f252d42d219537cc295cffd5939af08effb28f2fed0a6e84faba4f7c60",
     "self_test": {
       "file": "bin/deepbom-self-test.onnx",
       "sha256": "82a2feef00eb6ab03d82f2b30cd17f4d826e2d8307cb059eccd6a0f3120059b2"
@@ -18,7 +19,7 @@
     "spdx": "Apache-2.0",
     "file": "LICENSE"
   },
-  "public_bundle_input_count": 270,
+  "public_bundle_input_count": 293,
   "supported_inputs": [
     "tflite",
     "onnx",

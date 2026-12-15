@@ -1,6 +1,6 @@
 {
   "name": "deepbom-gemini",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Local AI model artifact evidence for Gemini CLI",
   "type": "module",
@@ -16,6 +16,6 @@
   },
   "devDependencies": {
     "adm-zip": "0.6.1",
-    "deepbom": "2.6.7"
+    "deepbom": "2.9.0"
   }
 }

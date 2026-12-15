@@ -11,7 +11,7 @@ const config = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"
 const engine = JSON.parse(await readFile(path.join(source, "package.json"), "utf8"));
 assert.equal(engine.version, config.devDependencies.deepbom);
 // Copy only the already-public npm distribution, never private monorepo files.
-const files = ["LICENSE", "README.md", "package.json", "bin/deepbom.mjs", "bin/deepbom-self-test.onnx", "pkg/release-manifest.json", "pkg/tflite_wasm_audit_bg.wasm"].sort();
+const files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "package.json", "bin/deepbom.mjs", "bin/deepbom-self-test.onnx", "pkg/release-manifest.json", "pkg/tflite_wasm_audit_bg.wasm", "pkg/gguf_lineage.wasm"].sort();
 const hashes = {};
 for (const name of files) hashes[name] = createHash("sha256").update(await readFile(path.join(source, name))).digest("hex");
 const lock = JSON.parse(await readFile(path.join(root, "package-lock.json"), "utf8"));

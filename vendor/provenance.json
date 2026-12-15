@@ -1,15 +1,17 @@
 {
   "name": "deepbom",
-  "version": "2.6.7",
-  "source": "https://registry.npmjs.org/deepbom/-/deepbom-2.6.7.tgz",
-  "npm_integrity": "sha512-f4kWJnT/9GshCJuTU6nac1IhRpHVZabi1jQcAaip/n6BfbTWW9uC8kW+byh8q2MjIaQ/JeiLw4QXve4GLnLuTw==",
+  "version": "2.9.0",
+  "source": "https://registry.npmjs.org/deepbom/-/deepbom-2.9.0.tgz",
+  "npm_integrity": "sha512-tSnNtt7stbrRmhVEwG8eSdo06mD2UbXKIM+l7eO/qakw+aaeD1BJbV3mpOYZ9qaFIRj+U05ssGDeuXuBkCiWqg==",
   "files": {
     "LICENSE": "8c0bd337f6886285c89d0d4bdda46e4a167092bcce746f93bfd95684f3885d9b",
-    "README.md": "e50e01e2a705866c8c160b0a2d38bf36beb874b0397f33d4f0c337ee8ad1bbf3",
+    "README.md": "f8c93a9e3b666333b78e4075ad4d236b37d5142fe46a15ee81a5dd98c3549f80",
+    "THIRD_PARTY_NOTICES.md": "cc0005a567aa9f769f8ae518a81383e1752686ccdbbec677833597674b512aeb",
     "bin/deepbom-self-test.onnx": "82a2feef00eb6ab03d82f2b30cd17f4d826e2d8307cb059eccd6a0f3120059b2",
-    "bin/deepbom.mjs": "1fb7c4a0b52da582e64823045fd258967f6407d42dac677b44d27d3edb7ad3cb",
-    "package.json": "2abae6acb50a574c4eae6204f0a5c8dc22258c0f33ab49f691f8685443b2cfcc",
-    "pkg/release-manifest.json": "fa3646b92c4b55330601bdb820a3664171b025a56d90e9f4612d30f4890c0de3",
-    "pkg/tflite_wasm_audit_bg.wasm": "7b00c83c2f6cd060a51bc467a48f46defd93778dc0efb5a313726e354fdd3123"
+    "bin/deepbom.mjs": "ad4706123d8eb9680ed05c26844ab8d62dcb86be00b58865cfb687c534018c7f",
+    "package.json": "4057a64ab9f894d8012395779af1954fe0fb26ada31ca11d4d257fd7b81f202a",
+    "pkg/gguf_lineage.wasm": "a7ebc2f252d42d219537cc295cffd5939af08effb28f2fed0a6e84faba4f7c60",
+    "pkg/release-manifest.json": "64040630b958c827da6a080c281c6507f510a1ce2fbf1e2c2d134949002e367e",
+    "pkg/tflite_wasm_audit_bg.wasm": "e8e81d9be0a80c876721864b0ad0f8d65d375b36600e8dece4a46cc906287abb"
   }
 }
